@@ -1,0 +1,11 @@
+model_list:
+  - model_name: auto-router
+    litellm_params:
+      model: deepinfra/meta-llama/Llama-3.1-8B-Instruct
+      api_key: "os.environ/DEEPINFRA_API_KEY"
+      api_base: "https://api.deepinfra.com/v1/openai"
+
+litellm_settings:
+  callbacks: custom_logger
+  custom_callbacks:
+    - litellm_custom_router.router_hook
